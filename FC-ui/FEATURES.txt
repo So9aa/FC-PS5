@@ -1,0 +1,247 @@
+ARISE - RTM / FC.exe  (ariseui front end) - FEATURE LIST
+========================================================
+
+PROGRAM SHELL
+- Borderless Win32 window rendered with Direct3D 11 (Dear ImGui)
+- Custom targetgui-style interface: floating header, sub-tab strip, titled cards, square toggles, pills, custom rows and inputs
+- Embedded Lexend font with fallback fonts (Segoe UI, Segoe Symbol, Arial) for extended glyphs
+- Custom window buttons: drag, minimize, close
+- Confirmation dialog before dangerous actions
+- Toast notifications
+- Activity log
+- Busy state with Cancel button
+- Self-contained single exe (core worker, data lists, scripts packed inside)
+- Payload auto-extracted to %LOCALAPPDATA%\FC on first run
+- Safe update while old worker is still running (renames locked exe to .old)
+- Command line: --demo (fake data mode), no console needed
+- Settings saved to ariseui.ini (theme, options, paths)
+- Full build: FC.exe (with Banner image tab)
+- Release build: FC-release.exe (Banner tab removed)
+
+CORE CONNECTION
+- Starts "Arise - RTM.exe --core" hidden child process
+- JSON lines protocol over stdin/stdout
+- Request IDs and callbacks
+- Core crash / death detection
+- Cancel support
+
+PAGE: MAIN
+- PS5 IP address input
+- Payload port input
+- FTP port input
+- Connect PS5 / Disconnect PS5 button
+- Connect GTAV button (with version-assume prompt)
+- Stats character selector: Character 1 / Character 2
+- Option: Save after write
+- Option: Verify read-back (slow)
+- Option: Ask before applying
+- Option: Turbo batch writes
+- Quick action: Unlock Fast Run
+- Quick action: Teleport to Shop
+- Quick action: K/D ratio apply
+- Quick action: Kills set
+- Quick action: Deaths set
+- Session status: PS5 connection, firmware, title ID, patch, preflight
+- Activity log viewer (scrollable)
+
+PAGE: OUTFITS
+- Tab: Slots (default landing shows slots, rename, actions)
+- Outfit slots list (20 slots)
+- Refresh slots button
+- Rename selected outfit (31 byte limit)
+- "Create your name" button opens web name generator
+- Teleport to clothing shop
+- Clothing components editor (drawable / texture per part)
+- Props editor (drawable / texture)
+- Save components to slot
+- Reload from game
+- Tab: Import - paste outfit text
+- Import outfit into selected slot
+- Load outfit from .txt file (Browse button)
+- Format help caption
+- Tab: Export
+- Export all outfits (.json) - names + all 16 parts of all 20 slots
+- Import outfits (.json) into game
+- Option: Skip empty slots
+- Pick backup file via Browse
+- Validation of missing file
+
+PAGE: PROPERTIES
+- Tab: Ownership
+- Read live property ownership from game
+- Property family list with current ownership values
+- Refresh ownership button
+- Selected property panel: id slider
+- Property id range per family
+- Option: Full edits (decor / name / upgrades)
+- Unlock property button (writes purchase stat, no money spent)
+- Clear ownership button
+- Game session mirror caption
+- Tab: Unlock all
+- Unlock all properties button (all families + mansion)
+- Option: Full edits (decor, org name, personnel, gun locker, safe, accommodation, upgrades)
+- Tab: Stat dump
+- Dump property indexes button
+- Shows REF index, LIVE index, stat hash, MP0/MP1 values
+- Copy dump button
+- Save dump as file button
+
+PAGE: UNLOCKER (STATS)
+- Tab: Unlock all
+- Shows counts: integer stats, bool stats, packed flags, packed ints
+- Toggle: Integer stats
+- Toggle: Bool stats
+- Toggle: Packed flags
+- Toggle: Packed integers
+- Unlock all button (confirmation, applies built-in unlocker data)
+- Tab: Write
+- Stat name input
+- Scope selector: Character (MPx_), Account (MPPLY_), Exact name
+- Type selector: int, bool, float
+- "Will use" full stat preview
+- Write stat button
+- Tab: Read
+- Stat name input, scope, type
+- Read stat button + result display
+- Tab: Packed
+- Index input
+- Value input
+- Type selector: bool flag / integer
+- Write packed button
+- Read bool flag button + result display
+- Tab: List
+- Path to .txt list input
+- Browse button
+- Check list button (counts valid lines, writes nothing)
+- Run list button (writes all lines)
+- Format help (int, bool, float, pbool, pint, # comments, MP_ prefix)
+
+PAGE: PLAYERS
+- Session roster table: index, name, health, distance, vehicle
+- Refresh players button
+- Toggle: Auto refresh (3 s)
+- Local player highlighted / marked "(you)"
+- Player name spoof input (15 ASCII chars max)
+- Set name button
+- Toggle: Also update cached copies
+- Player actions panel:
+- Saved garage list with free slots / full status
+- Copy selected player's car button
+- Copy my car button
+- Force kill: killer picker dropdown
+- Force kill selected button with confirmation (different messages per local/remote case)
+
+PAGE: VEHICLES
+- Tab: Garage
+- Read garage button
+- Toggle: Show all garage zones
+- Garage zone list
+- Vehicle list (name, class, status)
+- Read into editor button
+- Duplicate here button
+- Delete button (with confirmation)
+- Export pack button
+- Inject pack button
+- Tab: Editor
+- Colour section: primary/secondary/pearl/wheel/interior/dash colours
+- Custom primary RGB toggle
+- Custom secondary RGB toggle
+- Modifications section: all LSC mod slots the car offers (49-slot table, option counts)
+- Wheels, windows & tyres section: plate (8 chars), wheel type, window tint, headlights xenon colour
+- Toggle: Turbo (mod 18)
+- Toggle: Xenon lights (mod 22)
+- Toggle: Tyre smoke (mod 20)
+- Toggle: Custom tyres (white lettering)
+- Toggle: Tyres cannot burst (bulletproof)
+- Tyre smoke colour RGB
+- Neon, mod kit & apply section: neon Left/Right/Front/Back, neon colour, write neon values toggle, write mod kit toggle
+- Buttons: Read, Apply to selected, Apply to all, Reset
+- Tab: Create
+- Model search box
+- Searchable vehicle catalog list
+- Plate input (optional)
+- Create in selected garage button
+- Create at player button
+- Tab: Lights
+- Brake lights toggle
+- Indicator lights (left/right)
+- Handbrake toggle
+- Headlights: normal / forced off / forced on
+- Full beam toggle
+- Reset button
+- Tab: Dump
+- Auto-dump selected car button
+- Read editor too button
+- Copy dump button
+- Save dump button
+- Dump text panel with native function names and RVAs
+
+PAGE: TINKER
+- Category pills loaded from core (Renamer, Properties, Character, Heists, Unlocks, Businesses, Gun Van, Tattoos, Settings)
+- Reload catalog button
+- Character slot selector for Tinker
+- Dynamic controls: buttons, toggles (apply immediately), choices, numbers, text
+- Looped features keep running while core connected
+- Renamer: property/business name fields + Apply buttons, Load current names
+- Properties: id + Own <family> per family, Max upgrades, Save stats after writing, Own every property, Clear every property
+- Character: rank, crew ranks, max skills, fast run, K/D editor, kills/deaths, bad sport on/off, archenemy, biggest victim
+- Heists: Kortz Center, Cluckin' Bell, FIB Files, Oscar Guzman, Salvage Yard, Bounty targets, Auto Shop, other missions, Casino heist resets
+- Unlocks: clothing, bunker research, collectibles, tattoos, mansion trophies, LSCM, LSC, Arena, challenges, awards, achievements, dev shirts, Halloween paints, prize ride
+- Businesses: restocks, popularity, heat removal, payouts, seasonal events (snow etc.)
+- Gun Van: location, teleport, weapon slots, throwable slots, unlock weapon buttons, liveries
+- Tattoos: unlock all, remove all, per-body-part pickers for male/female
+- Settings: save/load current settings, load on startup
+
+PAGE: OVERLAY
+- Tab: Game UI colour
+- Hex colour field (RRGGBB or 3-digit, with/without #)
+- Colour presets
+- Mock front-end preview (reflects selected colour)
+- Read palette button
+- Apply to game UI button
+- Restore read colour button
+- Use white button
+- Toggle: Apply automatically when GTA connects
+- Live HUD palette entries list with RGB values
+- Tab: Banner image (full build only)
+- Choose image button (PNG, JPG, BMP, GIF, DDS)
+- Open folder button
+- GIF frame slider
+- Preview of composed output
+- Output selector: Menu header file / Game texture
+- Texture size selector
+- Fit mode: Stretch / Cover / Contain
+- Locate header button
+- Apply to header button
+- Restore original header button
+- Export background.dds + notes / interaction_bgd.dds + notes
+
+PAGE: SETTINGS
+- Tab: Theme
+- Theme preset grid (accent, panel, border swatches)
+- Accent hue/swatch picker
+- Reset accent button
+- Background FX: None / Stars / Embers / Rain
+- Density slider
+- Toggle: Accent glow on the header
+- Tab: Interface
+- Toggle: Animations
+- Card opacity slider
+- Corner rounding slider
+- Toggle: Show activity log in Session
+- Toggle: Header banner
+- Settings file path display
+- Save now button
+- Tab: About
+- Tool description
+- Links: yAmethxst on X, Discord
+- Credits panel
+- Disclaimer line
+
+OTHER SOURCE FEATURES
+- PageData() exists in source (searchable Vehicles / Weapons / Peds / Objects browser, click to copy names) but is not wired into the current page navigation
+- Core commands available to the UI include: hello, connect_ps4, connect_game, disconnect, run_list, stat_set, stat_get, packed_get, fast_run, kd, teleport_shop, outfit_*, players, player_name_set, players_force_kill, players_proxy_kill, players_attrib_gate, players_killer_of, unlocker_info, unlocker_run, garage_zones, garage_read, veh_*, pack_export, pack_inject, players_copy, prop_own, prop_unlock, prop_unlock_all, prop_dump, overlay_*, banner_*, text_*, tinker_*
+- Build tools: CMakeLists.txt, build.bat, fcpack (payload packer)
+- Build targets: fcpack, fc_payload, FC, FC-release
+
+END OF LIST
